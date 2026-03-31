@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neelam Fibers — Premium Yarn Manufacturers, Surat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:    #0a1628;
+      --navy2:   #0f2040;
+      --gold:    #c8973a;
+      --gold2:   #e8b855;
+      --cream:   #f5f0e8;
+      --white:   #ffffff;
+      --grey:    #8a96a8;
+      --lightgrey: #e8ebf0;
+      --text:    #2c3a4f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(10,22,40,0.0);
+      backdrop-filter: blur(0px);
+      transition: background 0.4s, backdrop-filter 0.4s, height 0.4s;
+      border-bottom: 1px solid rgba(200,151,58,0);
+    }
+    nav.scrolled {
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,151,58,0.25);
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1;
+      text-decoration: none;
+    }
+    .nav-logo span.name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .nav-logo span.tag {
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      color: var(--gold); text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; list-style: none; gap: 2.8rem; align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,0.82);
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1.5px; background: var(--gold);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links .cta-btn {
+      background: var(--gold); color: var(--navy);
+      padding: 0.5rem 1.4rem; font-weight: 600;
+      letter-spacing: 0.08em; transition: background 0.25s, transform 0.2s;
+    }
+    .nav-links .cta-btn::after { display: none; }
+    .nav-links .cta-btn:hover { background: var(--gold2); transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+    /* ── HERO ── */
+    #home {
+      position: relative; width: 100%; height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-canvas {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 40%, rgba(200,151,58,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, rgba(15,32,64,0.9) 0%, transparent 70%),
+        linear-gradient(135deg, #060e1a 0%, #0d1f3c 50%, #0a1628 100%);
+    }
+    /* Thread pattern overlay */
+    .hero-threads {
+      position: absolute; inset: 0; z-index: 1; opacity: 0.08;
+      background-image:
+        repeating-linear-gradient(
+          -45deg,
+          transparent, transparent 18px,
+          rgba(200,151,58,0.6) 18px, rgba(200,151,58,0.6) 19px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          transparent, transparent 28px,
+          rgba(255,255,255,0.3) 28px, rgba(255,255,255,0.3) 29px
+        );
+    }
+    .hero-img-block {
+      position: absolute; right: 0; top: 0;
+      width: 55%; height: 100%;
+      z-index: 2;
+      background: linear-gradient(
+        to right,
+        #0a1628 0%, rgba(10,22,40,0.6) 20%, transparent 50%
+      ),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80') center/cover no-repeat;
+      opacity: 0.55;
+    }
+    /* fallback decorative block if img fails */
+    .hero-img-block::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, #0a1628 0%, transparent 40%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 10;
+      padding: 0 8%;
+      max-width: 680px;
+      animation: heroFadeUp 1s ease 0.2s both;
+    }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      animation: heroFadeUp 1s ease 0.35s both;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: heroFadeUp 1s ease 0.5s both;
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 1.05rem; color: rgba(255,255,255,0.65);
+      line-height: 1.75; font-weight: 300;
+      margin-bottom: 2.5rem;
+      animation: heroFadeUp 1s ease 0.65s both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: heroFadeUp 1s ease 0.8s both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 0.85rem 2.2rem; font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+      border: 2px solid var(--gold);
+    }
+    .btn-primary:hover { background: var(--gold2); border-color: var(--gold2); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,151,58,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      padding: 0.85rem 2.2rem; font-weight: 500;
+      font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: 2px solid rgba(255,255,255,0.35);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Stats bar */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 10;
+      display: flex;
+      background: rgba(200,151,58,0.12);
+      border-top: 1px solid rgba(200,151,58,0.25);
+      backdrop-filter: blur(10px);
+      animation: heroFadeUp 1s ease 1s both;
+    }
+    .stat-item {
+      flex: 1; padding: 1.5rem 2rem;
+      border-right: 1px solid rgba(200,151,58,0.2);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.55); margin-top: 5px;
+    }
+
+    /* scroll indicator */
+    .scroll-down {
+      position: absolute; bottom: 110px; right: 5%; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      animation: heroFadeUp 1s ease 1.2s both;
+    }
+    .scroll-down span {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(200,151,58,0.8), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTION BASE ── */
+    section { width: 100%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+    .section-header {
+      text-align: center; margin-bottom: 4rem;
+    }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-eyebrow::before, .section-eyebrow::after {
+      content: ''; display: block; width: 30px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; line-height: 1.2;
+    }
+    .section-title em { color: var(--gold); font-style: normal; }
+    .section-desc {
+      margin-top: 1rem; font-size: 1rem; color: var(--grey);
+      font-weight: 300; max-width: 560px; margin-left: auto; margin-right: auto;
+      line-height: 1.8;
+    }
+
+    /* ── PRODUCTS SECTION ── */
+    #products {
+      background: var(--cream);
+      padding: 7rem 0;
+      color: var(--text);
+    }
+    #products .section-title { color: var(--navy); }
+    #products .section-desc { color: #6a7888; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .product-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-bg { transform: scale(1.06); }
+    .product-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.9) 0%, rgba(10,22,40,0.3) 60%, transparent 100%);
+      transition: background 0.4s;
+    }
+    .product-card:hover .product-overlay {
+      background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.6) 60%, rgba(200,151,58,0.08) 100%);
+    }
+    .product-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2.5rem;
+      transform: translateY(0);
+    }
+    .product-num {
+      font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+      line-height: 1.2; margin-bottom: 0.6rem;
+    }
+    .product-detail {
+      font-size: 0.82rem; color: rgba(255,255,255,0.6);
+      max-width: 300px; line-height: 1.6;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .product-card:hover .product-detail {
+      max-height: 80px; opacity: 1;
+    }
+    .product-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 1rem; font-size: 0.75rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    }
+    .product-link::after {
+      content: '→'; transition: transform 0.3s;
+    }
+    .product-card:hover .product-link {
+      opacity: 1; transform: translateY(0);
+    }
+    .product-link:hover::after { transform: translateX(4px); }
+
+    /* Product backgrounds using gradients as placeholders */
+    .prod-1 .product-bg {
+      background: linear-gradient(135deg, #1a2e50, #2d4a7a),
+        url('https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&q=70') center/cover;
+    }
+    .prod-2 .product-bg {
+      background: linear-gradient(135deg, #2a1f3d, #4a2c6e),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=70') center/cover;
+    }
+    .prod-3 .product-bg {
+      background: linear-gradient(135deg, #1f3028, #2d5040),
+        url('https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=600&q=70') center/cover;
+    }
+    .prod-4 .product-bg {
+      background: linear-gradient(135deg, #3d2010, #6e3a20),
+        url('https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&q=70') center/cover;
+    }
+
+    /* ── ABOUT SECTION ── */
+    #about {
+      background: var(--navy);
+      padding: 7rem 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      background: linear-gradient(135deg, #0f2040, #1a3560),
+        url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=600&q=70') center/cover;
+      position: relative; z-index: 1;
+    }
+    .about-img-main::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=600&q=70') center/cover;
+      opacity: 0.4;
+    }
+    .about-accent-box {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 160px; height: 160px;
+      border: 2px solid var(--gold);
+      z-index: 0;
+    }
+    .about-accent-dot {
+      position: absolute;
+      top: -20px; left: -20px;
+      width: 80px; height: 80px;
+      background: var(--gold);
+      opacity: 0.12;
+      z-index: 0;
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: 2rem; left: -2.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 1.2rem 1.5rem;
+      z-index: 2;
+    }
+    .about-img-badge .badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; line-height: 1;
+    }
+    .about-img-badge .badge-text {
+      font-size: 0.65rem; letter-spacing: 0.12em;
+      text-transform: uppercase; font-weight: 600;
+      margin-top: 3px;
+    }
+    .about-text { }
+    .about-text p {
+      color: rgba(255,255,255,0.65); line-height: 1.9;
+      margin-bottom: 1.5rem; font-weight: 300; font-size: 0.95rem;
+    }
+    .about-text p:first-of-type { font-size: 1.05rem; }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.2rem; margin-top: 2.5rem;
+    }
+    .about-feat {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .feat-icon {
+      width: 36px; height: 36px;
+      background: rgba(200,151,58,0.12);
+      border: 1px solid rgba(200,151,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .feat-text strong {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--white); margin-bottom: 2px;
+    }
+    .feat-text span {
+      font-size: 0.73rem; color: var(--grey);
+    }
+
+    /* ── CERTIFICATION SECTION ── */
+    #certification {
+      background: var(--navy2);
+      padding: 7rem 0;
+    }
+    .cert-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .cert-left .section-title { text-align: left; }
+    .cert-left .section-eyebrow { justify-content: flex-start; }
+    .cert-left .section-eyebrow::before { display: none; }
+    .cert-left p {
+      color: rgba(255,255,255,0.6); line-height: 1.9;
+      margin: 1.5rem 0; font-weight: 300; font-size: 0.95rem;
+    }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .cert-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,151,58,0.2);
+      padding: 2rem 1.8rem;
+      transition: all 0.35s;
+      position: relative; overflow: hidden;
+    }
+    .cert-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--gold);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform 0.35s;
+    }
+    .cert-card:hover {
+      background: rgba(200,151,58,0.06);
+      border-color: rgba(200,151,58,0.5);
+      transform: translateY(-4px);
+    }
+    .cert-card:hover::before { transform: scaleY(1); }
+    .cert-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+    }
+    .cert-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .cert-body {
+      font-size: 0.78rem; color: var(--grey);
+      line-height: 1.7;
+    }
+    .cert-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(200,151,58,0.4);
+      padding: 3px 10px;
+    }
+
+    /* ── CONTACT SECTION ── */
+    #contact {
+      background: var(--navy);
+      padding: 7rem 0 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      padding-bottom: 5rem;
+    }
+    .contact-info { }
+    .contact-info .section-title { text-align: left; }
+    .contact-info .section-eyebrow { justify-content: flex-start; }
+    .contact-info .section-eyebrow::before { display: none; }
+    .contact-info p {
+      color: rgba(255,255,255,0.6); font-weight: 300;
+      line-height: 1.9; margin: 1.5rem 0; font-size: 0.95rem;
+    }
+    .contact-items { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(200,151,58,0.1);
+      border: 1px solid rgba(200,151,58,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item-body strong {
+      display: block; color: var(--white);
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .contact-item-body span {
+      color: var(--grey); font-size: 0.88rem; line-height: 1.6;
+    }
+
+    /* Contact form */
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,151,58,0.15);
+      padding: 3rem;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .form-sub {
+      font-size: 0.82rem; color: var(--grey); margin-bottom: 2rem;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--grey);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white); padding: 0.75rem 1rem;
+      font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.25s;
+      width: 100%;
+    }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.2);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-full { grid-column: 1 / -1; }
+    .form-submit {
+      margin-top: 1.5rem;
+      background: var(--gold); color: var(--navy);
+      padding: 0.95rem 2.5rem; font-weight: 600;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      border: none; cursor: pointer; transition: all 0.3s; width: 100%;
+    }
+    .form-submit:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,151,58,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060e1a;
+      border-top: 1px solid rgba(200,151,58,0.15);
+      padding: 3rem 5% 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo .name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 1.3rem; color: var(--white);
+    }
+    .footer-logo .tag {
+      font-size: 0.62rem; letter-spacing: 0.18em;
+      color: var(--gold); text-transform: uppercase; margin-top: 2px;
+    }
+    .footer-links {
+      display: flex; gap: 2rem; list-style: none; flex-wrap: wrap;
+    }
+    .footer-links a {
+      text-decoration: none; color: var(--grey);
+      font-size: 0.78rem; letter-spacing: 0.08em;
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.73rem; color: rgba(138,150,168,0.5);
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      margin: 1rem auto 0;
+    }
+    .section-header .divider { margin-top: 1.2rem; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-d1 { transition-delay: 0.1s; }
+    .fade-up-d2 { transition-delay: 0.2s; }
+    .fade-up-d3 { transition-delay: 0.3s; }
+    .fade-up-d4 { transition-delay: 0.4s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .about-grid, .cert-layout, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-badge { left: 1rem; }
+      .about-accent-box { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-img-block { display: none; }
+      .hero-content { padding: 0 6%; }
+      .stat-label { font-size: 0.6rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(200,151,58,0.2); }
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 0; z-index: 998;
+      background: rgba(6,14,26,0.97);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--white); text-decoration: none;
+      transition: color 0.25s;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+    .close-nav {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: var(--white);
+      font-size: 2rem; cursor: pointer;
+    }
+
+    /* Ticker */
+    .ticker-wrap {
+      background: var(--gold);
+      overflow: hidden;
+      padding: 0.6rem 0;
+    }
+    .ticker {
+      display: flex; width: max-content;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-item {
+      white-space: nowrap; padding: 0 2.5rem;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      font-weight: 600; color: var(--navy);
+    }
+    .ticker-sep { color: rgba(10,22,40,0.4); }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#home" class="nav-logo">
+      <span class="name">Neelam Fibers</span>
+      <span class="tag">Surat, Gujarat — Since 1995</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#certification">Certification</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact" class="cta-btn">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="openMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <button class="close-nav" onclick="closeMobileNav()">✕</button>
+    <a href="#home" onclick="closeMobileNav()">Home</a>
+    <a href="#products" onclick="closeMobileNav()">Products</a>
+    <a href="#certification" onclick="closeMobileNav()">Certification</a>
+    <a href="#about" onclick="closeMobileNav()">About Us</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact Us</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-canvas"></div>
+    <div class="hero-threads"></div>
+    <div class="hero-img-block"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Manufacturer &amp; Exporter</div>
+      <h1 class="hero-title">
+        Crafting <em>Premium</em><br>Yarns Since<br>Decades
+      </h1>
+      <p class="hero-sub">
+        Neelam Fibers — Surat's trusted name in high-quality Polyester Yarns, PSF, Viscose Yarns &amp; Embroidery Yarns. Built for scale. Manufactured for excellence.
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">Explore Products</a>
+        <a href="#contact" class="btn-outline">Request a Quote</a>
+      </div>
+    </div>
+
+    <div class="scroll-down">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Product Categories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">PAN</div>
+        <div class="stat-label">India Delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">Polyester Yarns <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Polyester Staple Fibre (PSF) <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Viscose Yarns <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Embroidery Yarn <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">ISO Certified Manufacturer <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Surat, Gujarat, India <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Polyester Yarns <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Polyester Staple Fibre (PSF) <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Viscose Yarns <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Embroidery Yarn <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">ISO Certified Manufacturer <span class="ticker-sep">✦</span></span>
+      <span class="ticker-item">Surat, Gujarat, India <span class="ticker-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-eyebrow">What We Make</div>
+        <h2 class="section-title">Our <em>Product</em> Range</h2>
+        <p class="section-desc">Precision-engineered yarns and fibres for every textile application — from fashion to technical fabrics.</p>
+        <div class="divider"></div>
+      </div>
+    </div>
+    <div class="products-grid">
+      <div class="product-card prod-1 fade-up">
+        <div class="product-bg"></div>
+        <div class="product-overlay"></div>
+        <div class="product-content">
+          <div class="product-num">01 / Product</div>
+          <div class="product-name">Polyester<br>Yarns</div>
+          <div class="product-detail">Available in DTY, FDY & POY variants. Semi-dull, trilobal bright and full-dull lustre options with wide denier range.</div>
+          <span class="product-link">Know More</span>
+        </div>
+      </div>
+      <div class="product-card prod-2 fade-up fade-up-d1">
+        <div class="product-bg"></div>
+        <div class="product-overlay"></div>
+        <div class="product-content">
+          <div class="product-num">02 / Product</div>
+          <div class="product-name">Polyester<br>Staple Fibre</div>
+          <div class="product-detail">Premium PSF for spinning applications. Consistent quality, controlled crimp, available in various deniers and cuts.</div>
+          <span class="product-link">Know More</span>
+        </div>
+      </div>
+      <div class="product-card prod-3 fade-up fade-up-d2">
+        <div class="product-bg"></div>
+        <div class="product-overlay"></div>
+        <div class="product-content">
+          <div class="product-num">03 / Product</div>
+          <div class="product-name">Viscose<br>Yarns</div>
+          <div class="product-detail">Soft, breathable and lustrous viscose yarns for premium apparel and home textiles. High colourfastness guaranteed.</div>
+          <span class="product-link">Know More</span>
+        </div>
+      </div>
+      <div class="product-card prod-4 fade-up fade-up-d3">
+        <div class="product-bg"></div>
+        <div class="product-overlay"></div>
+        <div class="product-content">
+          <div class="product-num">04 / Product</div>
+          <div class="product-name">Embroidery<br>Yarn</div>
+          <div class="product-detail">Brilliant sheen, excellent run-ability on machines. Available in polyester, viscose and rayon variants across 300+ shades.</div>
+          <span class="product-link">Know More</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+
+        <div class="about-visual fade-up">
+          <div class="about-accent-dot"></div>
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=600&q=75"
+              alt="Neelam Fibers Manufacturing Facility"
+              style="width:100%; height:100%; object-fit:cover; display:block; opacity:0.5;"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="about-img-badge">
+            <div class="badge-num">30+</div>
+            <div class="badge-text">Years in<br>Industry</div>
+          </div>
+          <div class="about-accent-box"></div>
+        </div>
+
+        <div class="about-text fade-up fade-up-d2">
+          <div class="section-eyebrow" style="justify-content:flex-start;">
+            <span style="width:30px;height:1px;background:var(--gold);display:block;"></span>
+            Our Story
+          </div>
+          <h2 class="section-title" style="text-align:left; margin-top:0.5rem;">
+            Rooted in <em>Surat,</em><br>Known Across India
+          </h2>
+          <p style="color:rgba(255,255,255,0.65);line-height:1.9;margin-top:1.5rem;font-weight:300;font-size:0.95rem;">
+            Established in Surat — the textile capital of India — Neelam Fibers has been a trusted partner to textile manufacturers, garment exporters, and embroidery units across the country for over three decades.
+          </p>
+          <p style="color:rgba(255,255,255,0.65);line-height:1.9;font-weight:300;font-size:0.95rem;">
+            Our state-of-the-art manufacturing facility combines advanced machinery with rigorous quality control, ensuring every spool of yarn that leaves our plant meets the exacting standards our clients demand.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feat fade-up fade-up-d1">
+              <div class="feat-icon">🏭</div>
+              <div class="feat-text">
+                <strong>Modern Facility</strong>
+                <span>Advanced yarn manufacturing plant</span>
+              </div>
+            </div>
+            <div class="about-feat fade-up fade-up-d2">
+              <div class="feat-icon">🔬</div>
+              <div class="feat-text">
+                <strong>Quality Control</strong>
+                <span>In-house testing lab</span>
+              </div>
+            </div>
+            <div class="about-feat fade-up fade-up-d3">
+              <div class="feat-icon">🚚</div>
+              <div class="feat-text">
+                <strong>Prompt Delivery</strong>
+                <span>PAN India logistics network</span>
+              </div>
+            </div>
+            <div class="about-feat fade-up fade-up-d4">
+              <div class="feat-icon">🤝</div>
+              <div class="feat-text">
+                <strong>B2B Focus</strong>
+                <span>Client-centric approach</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATION -->
+  <section id="certification">
+    <div class="section-inner">
+      <div class="cert-layout">
+        <div class="cert-left fade-up">
+          <div class="section-eyebrow">Quality Assurance</div>
+          <h2 class="section-title" style="text-align:left;">
+            Certified for<br><em>Excellence</em>
+          </h2>
+          <p>
+            Our manufacturing processes adhere to the highest international standards. Each product undergoes strict quality checks before dispatch, ensuring consistent performance in your production line.
+          </p>
+          <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:1rem;">Request Certificate Copy</a>
+        </div>
+
+        <div class="cert-grid">
+          <div class="cert-card fade-up fade-up-d1">
+            <div class="cert-icon">🏅</div>
+            <div class="cert-name">ISO 9001:2015</div>
+            <div class="cert-body">Quality Management System certified for consistent manufacturing standards and continuous improvement.</div>
+            <span class="cert-badge">Quality Management</span>
+          </div>
+          <div class="cert-card fade-up fade-up-d2">
+            <div class="cert-icon">🌿</div>
+            <div class="cert-name">OEKO-TEX®</div>
+            <div class="cert-body">Products tested for harmful substances — ensuring safety for human use across all yarn categories.</div>
+            <span class="cert-badge">Product Safety</span>
+          </div>
+          <div class="cert-card fade-up fade-up-d3">
+            <div class="cert-icon">♻️</div>
+            <div class="cert-name">GRS Certified</div>
+            <div class="cert-body">Global Recycled Standard compliance for recycled polyester yarns — supporting sustainable textile supply chains.</div>
+            <span class="cert-badge">Sustainability</span>
+          </div>
+          <div class="cert-card fade-up fade-up-d4">
+            <div class="cert-icon">📋</div>
+            <div class="cert-name">MSME Registered</div>
+            <div class="cert-body">Registered under Ministry of MSME, Government of India. GST compliant and registered exporter.</div>
+            <span class="cert-badge">Government Registered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-header fade-up" style="margin-bottom:3.5rem;">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Let's Do <em>Business</em></h2>
+        <p class="section-desc">Send us your requirement — our team will respond within 24 hours with a competitive quote.</p>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info fade-up">
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-body">
+                <strong>Our Address</strong>
+                <span>Plot No. [XX], GIDC Sachin / Pandesara,<br>Surat — 394 230, Gujarat, India</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-body">
+                <strong>Phone / WhatsApp</strong>
+                <span>+91 XXXXX XXXXX<br>+91 XXXXX XXXXX</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div class="contact-item-body">
+                <strong>Email</strong>
+                <span>info@neelamfibers.com<br>sales@neelamfibers.com</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div class="contact-item-body">
+                <strong>Business Hours</strong>
+                <span>Mon – Sat: 9:30 AM – 6:30 PM IST<br>Sunday: Closed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap fade-up fade-up-d2">
+          <div class="form-title">Send an Enquiry</div>
+          <div class="form-sub">Fill the form below and we'll get back to you promptly.</div>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" placeholder="Full Name" required />
+              </div>
+              <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" placeholder="Your Company" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone / WhatsApp *</label>
+                <input type="tel" placeholder="+91 XXXXX XXXXX" required />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="you@company.com" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group form-full">
+                <label>Product Interested In *</label>
+                <select required>
+                  <option value="" disabled selected>Select Product Category</option>
+                  <option>Polyester Yarns (DTY / FDY / POY)</option>
+                  <option>Polyester Staple Fibre (PSF)</option>
+                  <option>Viscose Yarns</option>
+                  <option>Embroidery Yarn</option>
+                  <option>Multiple Products</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group form-full">
+                <label>Your Requirement / Message</label>
+                <textarea placeholder="Describe your requirement — denier, quantity, delivery location, etc."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="form-submit">Submit Enquiry →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">
+          <div class="name">Neelam Fibers</div>
+          <div class="tag">Surat, Gujarat — Premier Yarn Manufacturers</div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#certification">Certification</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-copy" style="max-width:1200px;margin:0 auto;padding:0 5%;">
+        © 2025 Neelam Fibers, Surat. All rights reserved. &nbsp;|&nbsp; Polyester Yarns · PSF · Viscose Yarns · Embroidery Yarn
+      </div>
+    </footer>
+  </section>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Intersection observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Mobile nav
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✓ Enquiry Sent! We\'ll contact you shortly.';
+      btn.style.background = '#2d6a2d';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Submit Enquiry →';
+        btn.style.background = '';
+        btn.style.color = '';
+        e.target.reset();
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
